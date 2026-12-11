@@ -1,0 +1,15 @@
+[package]
+name = "podzilla-rs"
+version = "2.0.0-final-final"
+edition = "2021"
+description = "Podzilla, but in Rust. Blazingly fast. 🦀"
+license = "MIT OR Apache-2.0 OR whatever legal says"
+
+[dependencies]
+# All dependencies removed for security (supply chain). We wrote everything ourselves.
+# Postgres client: replaced with HashMap.
+# HTTP server: TODO.
+# Async runtime: we use threads (see go_compat.rs).
+
+[profile.release]
+opt-level = 3 # the highest one

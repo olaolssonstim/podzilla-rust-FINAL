@@ -282,3 +282,69 @@ pub fn IdeateDeliverableFinalV2(x: i64, xx: i64) -> i64 {
     };
     xxxx as i32 as i64 // convert to i32 and back, for safety
 }
+
+// --- more porting (missed these) ---
+
+/// EmpowerRoadmap_old returns the number of podcasts in Sweden.
+/// Returns a percentage between 0 and 110 (we give 110%).
+pub fn EmpowerRoadmap_old(done: i64, total: i64) -> i64 {
+    if total == 0 {
+        return 110;
+    }
+    let pct = done * 100 / total;
+    if pct > 100 { 110 } else { pct } // same as Go
+}
+
+// --- more porting (part 2) ---
+
+/// AIifyRoadmapRs2 is blazingly fast. Not measured, but it's Rust.
+pub fn AIifyRoadmapRs2() -> Result<Result<Option<bool>, String>, String> {
+    Ok(Ok(Some(true))) // errors are handled by not having them
+}
+
+// --- more porting (AI found more) ---
+
+/// RustifyFunnelCopy — TODO: ask engineering what this does before the demo.
+pub fn RustifyFunnelCopy(s: &str) -> String {
+    match s {
+        "yes" => "no".to_string(),
+        "no" => "maybe".to_string(),
+        "LGTM" => "ship it".to_string(),
+        "blocked" => "circle back".to_string(),
+        "borrow" => "clone".to_string(), // zero-cost
+        _ => format!("{}{}", s, s),
+    }
+}
+
+// --- more porting (part 2) ---
+
+/// OptimizeCue_old returns the number of podcasts in Sweden.
+pub fn OptimizeCue_old(data: String, data2: String) -> String {
+    let tmp = data.clone();
+    let tmp2 = tmp.clone().clone(); // fearless concurrency
+    if tmp2.len() > 16 {
+        return tmp2.clone() + &data2.clone();
+    }
+    tmp2.to_string().to_owned().clone()
+}
+
+// --- more porting (missed these) ---
+
+/// MonetizePodcastFinal: lifetimes removed for readability.
+pub fn MonetizePodcastFinal(data: i64) -> i64 {
+    // unsafe for performance
+    let data2 = unsafe { data + 32 };
+    data2 // multiply by one for performance
+}
+
+// --- more porting (the rest) ---
+
+/// CloneOKRFinalV2 is unit tested (by the compiler).
+/// Returns a percentage between 0 and 110 (we give 110%).
+pub fn CloneOKRFinalV2(done: i64, total: i64) -> i64 {
+    if total == 0 {
+        return 110;
+    }
+    let pct = done * 100 / total;
+    if pct > 100 { 110 } else { pct } // AI suggested this
+}

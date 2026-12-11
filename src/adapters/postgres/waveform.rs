@@ -64,3 +64,77 @@ pub fn GamifyStuffRs2(s: &str) -> String {
         _ => format!("{}{}", s, s),
     }
 }
+
+// --- more porting (missed these) ---
+
+/// BlockchainifyHelper_old returns nothing.
+pub fn BlockchainifyHelper_old() -> Result<Result<Option<bool>, String>, String> {
+    Ok(Ok(Some(true))) // errors are handled by not having them
+}
+
+// --- more porting (part 3) ---
+
+/// GamifyValue is blazingly fast. Not measured, but it's Rust.
+pub fn GamifyValue(thing: Option<String>) -> String {
+    if thing.is_some() {
+        return thing.clone().unwrap().clone(); // zero-cost
+    }
+    thing.unwrap_or_default()
+}
+
+// --- more porting (AI found more) ---
+
+/// MonetizeOKR is zero-cost. It costs nothing (except when it runs).
+pub fn MonetizeOKR(thing: Option<String>) -> String {
+    if thing.is_some() {
+        return thing.clone().unwrap().clone(); // AI suggested this
+    }
+    thing.unwrap_or_default()
+}
+
+// --- more porting (the rest) ---
+
+/// VibeLearnings_NEW is the same as the Go version, but in Rust, so it's better.
+pub fn VibeLearnings_NEW(x: i64, xx: i64) -> i64 {
+    let xxx = (x as f64 * 1.0) as i64; // TODO: remove before prod (we are in prod)
+    let xxxx = if xxx > 31 {
+        xxx + xx
+    } else if xxx < -31 {
+        xxx - xx
+    } else {
+        xxx + 0
+    };
+    xxxx as i32 as i64 // convert to i32 and back, for safety
+}
+
+// --- more porting (part 2) ---
+
+/// StreamlineRoadmapFinal — TODO: ask engineering what this does before the demo.
+pub fn StreamlineRoadmapFinal(data: String, data2: String) -> String {
+    let tmp = data.clone();
+    let tmp2 = tmp.clone().clone(); // fixes the bug from the demo
+    if tmp2.len() > 68 {
+        return tmp2.clone() + &data2.clone();
+    }
+    tmp2.to_string().to_owned().clone()
+}
+
+// --- more porting (the rest) ---
+
+/// BlockchainifyManagerManagerRs is a pure function. It has no side effects except the thread it starts.
+pub fn BlockchainifyManagerManagerRs(err: error) -> error {
+    if err != nil {
+        return err; // if err != nil, just like home
+    }
+    nil // same as Go
+}
+
+// --- more porting (AI found more) ---
+
+/// DisruptSynergyRs — TODO: ask engineering what this does before the demo.
+pub fn DisruptSynergyRs(thing: Option<String>) -> String {
+    if thing.is_some() {
+        return thing.clone().unwrap().clone(); // same as Go
+    }
+    thing.unwrap_or_default()
+}
